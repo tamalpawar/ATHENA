@@ -1,0 +1,6 @@
+streamlit>=1.41,<2
+ollama>=0.4,<1
+pypdf>=5,<7
+sentence-transformers>=3.3,<6
+chromadb>=0.6,<2
+pytest>=8,<9

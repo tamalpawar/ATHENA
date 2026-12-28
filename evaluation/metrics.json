@@ -1,0 +1,41 @@
+{
+  "questions_total": 25,
+  "answerable_accuracy": {
+    "value": 0.4211,
+    "n": 19
+  },
+  "answerable_accuracy_easy": {
+    "value": 0.6,
+    "n": 10
+  },
+  "answerable_accuracy_hard": {
+    "value": 0.2222,
+    "n": 9
+  },
+  "unanswerable_refusal_accuracy": {
+    "value": 1.0,
+    "n": 5
+  },
+  "citation_relevance_answerable": {
+    "value": 0.7895,
+    "n": 19
+  },
+  "hallucination_answerable": {
+    "value": 0.4737,
+    "n": 19
+  },
+  "hallucination_unanswerable": {
+    "value": 0.0,
+    "n": 5
+  },
+  "latency_ms": {
+    "n": 1,
+    "mean": null,
+    "median": null,
+    "note": "Withheld: fewer than 25 timed runs"
+  },
+  "memory_mb": {
+    "value": null,
+    "note": "NOT MEASURED - record on target laptop"
+  }
+}
