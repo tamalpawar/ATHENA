@@ -1,95 +1,126 @@
+
 # ATHENA
 ### Advanced Thinking & Higher Education Neural Assistant
-**An academic intelligence module in the ARIA ecosystem.**
 
-ATHENA is a local Retrieval-Augmented Generation (RAG) application that answers questions from university PDF documents and exposes the passages/pages used as evidence.
+ATHENA is a local AI-powered academic intelligence assistant that uses Retrieval-Augmented Generation (RAG) to answer questions from PDF documents with relevant passages and page-level citations.
 
-## Assignment scope
-- **Part A:** Small open model (<4B), local inference, PDF question answering, page-level evidence.
-- **Part B:** 25-question evaluation template, benchmark summariser and controlled comparison protocol.
-- **Part C:** 25-private-university research template and transparent scoring methodology.
-- **Part D:** Use the app for a live product demonstration and explain on-device AI in plain language.
+## Project Overview
 
-## Technology
-- Qwen 2.5 3B through Ollama (3B parameters)
-- Sentence Transformers `all-MiniLM-L6-v2` embeddings
-- ChromaDB persistent local vector store
-- pypdf extraction
-- Streamlit interface
+ATHENA combines a lightweight open-source language model, semantic search, and document retrieval to provide evidence-based answers from user-provided documents.
 
-## Windows 11 installation
+The application is designed to run locally, keeping document processing, vector storage, and language model inference on the user's machine.
 
-Recommended: Python 3.11 or 3.12.
+## Core Features
 
-1. Install Python: https://www.python.org/downloads/
-2. Install Ollama: https://ollama.com/download
-3. In PowerShell, download the model:
-   ```powershell
-   ollama pull qwen2.5:3b
-   ```
-4. Extract this folder and open PowerShell inside it:
-   ```powershell
-   py -3.12 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-5. Start:
-   ```powershell
-   streamlit run app.py
-   ```
+- **PDF Question Answering:** Ask questions about uploaded PDF documents.
+- **Retrieval-Augmented Generation:** Retrieve relevant document passages before generating answers.
+- **Page-Level Citations:** Display source pages and evidence passages.
+- **Local AI Inference:** Run a language model locally without paid AI APIs.
+- **Persistent Storage:** Store document embeddings locally for subsequent queries.
+- **Interactive Interface:** Use a Streamlit-based interface to upload documents and interact with the assistant.
 
-If script activation is blocked in the current PowerShell window:
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Language Model | Qwen 2.5 3B |
+| Local Inference | Ollama |
+| Embeddings | Sentence Transformers |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | ChromaDB |
+| PDF Processing | pypdf |
+| User Interface | Streamlit |
+
+## System Requirements
+
+- Windows 10/11
+- Python 3.11 or 3.12
+- Ollama
+- Minimum 8 GB RAM recommended
+- Internet connection for initial model and dependency downloads
+
+## Installation
+
+**1. Install the prerequisites**
+
+- Python: https://www.python.org/downloads/
+- Ollama: https://ollama.com/download
+
+**2. Download the language model**
+
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+ollama pull qwen2.5:3b
+```
+
+**3. Create and activate a virtual environment**
+
+```powershell
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-## Use
+**4. Install dependencies**
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**5. Run ATHENA**
+
+```powershell
+streamlit run app.py
+```
+
+## Usage
+
 1. Ensure Ollama is running.
-2. Open the local Streamlit URL shown in the terminal.
-3. Upload a public, text-based PDF of at least 40 pages.
-4. Click **Index document**.
-5. Ask questions and inspect the evidence passages and page references.
-
-## Privacy and offline claims
-PDF processing, embeddings after download, vector storage and LLM inference are designed to run locally. Initial installation and model/embedding downloads require internet. Verify operation with internet disconnected before claiming fully offline operation. Uploaded files and vectors are stored under `private_data/`; this folder is git-ignored.
-
-## Known limitations
-- Scanned PDFs are not OCR'd in this version.
-- Retrieval currently returns the top five chunks without a relevance threshold; unrelated questions may retrieve weak matches. The model is instructed to abstain, but abstention must be evaluated.
-- Page references point to the original PDF page index (1-based).
-- Memory and GPU utilisation are not yet automatically sampled; measure them on the target laptop during evaluation.
-- This is a first complete prototype, not a validated production system.
+2. Launch ATHENA using Streamlit.
+3. Upload a text-based PDF document of at least 40 pages.
+4. Select **Index Document**.
+5. Ask questions about the uploaded document.
+6. Review the generated response and supporting evidence passages.
 
 ## Evaluation
-1. Fill `evaluation/questions_template.csv` using the selected PDF.
-2. Write expected answers and pages before running the model.
-3. Record each actual answer, citation correctness, answer correctness, latency and hallucination status.
-4. Measure memory on the target device using Windows Task Manager or a process monitor.
-5. Change one variable only (suggestion: top-k 5 to 3), repeat the same 25 questions, and compare.
-6. Use `python evaluation/benchmark.py evaluation/results.csv` to summarise completed measurements.
 
-Never invent accuracy, latency, memory or hallucination results.
+ATHENA's evaluation framework covers:
 
-## University research
-Use `research/university_scoring_template.csv` and `research/scoring_methodology.md`. Populate 25 private universities with evidence URLs and dated public data. The template intentionally contains no fabricated university metrics or rankings.
+- Answer accuracy
+- Average response time
+- Memory usage
+- Hallucination frequency
+- Citation correctness
 
-## Tests
+The evaluation process uses 25 test questions:
+- 10 easy questions
+- 10 hard questions
+- 5 unanswerable questions
+
+A controlled experiment changes one variable at a time to compare system performance. Measurements must be recorded from actual runs; no estimated or fabricated results are reported.
+
+## Limitations
+
+- Scanned PDFs are not supported through OCR.
+- Retrieval can return weakly relevant passages for unrelated questions.
+- The model may generate incorrect answers; citations must be independently checked.
+- Memory and GPU utilisation require external measurement.
+- Initial model and embedding downloads require an internet connection.
+
+## Testing
+
+Run the test suite using:
+
 ```powershell
 pytest -q
 ```
 
-## AI disclosure
-Disclose the AI tools used and the parts where they assisted. Be prepared to explain the code, architecture, limitations and every reported result during the live interview.
+## AI Disclosure
 
-## Submission status
-See `05_Docs_and_Demo/SUBMISSION_STATUS.md` (v3) for what is measured, what is unverified, and what still needs to be run on the target laptop.
+AI-assisted development tools were used during implementation. The project architecture, code, evaluation methodology, limitations, and reported results should be understood and explainable by the project developer.
 
-## Table-aware engine (v4) and the Visiting-faculty fix
-- `athena/engine.py` is the V1 baseline and is unchanged.
-- `athena/engine_tableaware.py` adds table facts. It uses a separate store (`private_data/tableaware/`), so it never touches the V1 index.
-- Choose the engine with the environment variable `ATHENA_ENGINE=tableaware` (default: V1). Re-index the PDF after switching.
-- Tests: `pytest -q` (11 tests, including the regression test for the Visiting Assistant Professor question).
-- Deterministic comparison of V1 and v4 context: `python evaluation/compare_v1_v4_table.py`.
-See `05_Docs_and_Demo/TABLE_FIX_REPORT.md` for measured and unmeasured results.
+---
+
+**ATHENA — Advanced Thinking & Higher Education Neural Assistant**
+
+*Local AI. Document Intelligence. Evidence-Based Answers.*
